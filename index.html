@@ -1,0 +1,749 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Joseph Hudak - CSE Student & Full-Stack Developer</title>
+    <meta name="description" content="Computer Science and Engineering student at The Ohio State University specializing in full-stack development, mobile apps, and clean UI/UX design.">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.js"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap');
+        body { font-family: 'Inter', system-ui, sans-serif; }
+        .gradient-text { background: linear-gradient(135deg, #60a5fa, #a78bfa); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+        .glass-effect { background: rgba(255, 255, 255, 0.05); backdrop-filter: blur(10px); border: 1px solid rgba(255, 255, 255, 0.1); }
+        .hover-lift { transition: transform 0.3s ease; }
+        .hover-lift:hover { transform: translateY(-4px); }
+        
+        /* Rotating skills animation */
+        .skill-rotate {
+            animation: skillRotate 3s ease-in-out infinite;
+        }
+        
+        @keyframes skillRotate {
+            0%, 100% { opacity: 1; transform: scale(1); }
+            50% { opacity: 0.7; transform: scale(1.05); }
+        }
+        
+        .skill-fade {
+            animation: skillFade 4s ease-in-out infinite;
+        }
+        
+        @keyframes skillFade {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.6; }
+        }
+        
+        /* Project image specific styling */
+        .project-image {
+            width: 100%;
+            height: 12rem; /* 192px */
+            object-fit: cover;
+            object-position: center;
+        }
+        
+        /* FadeAI specific - focus on the wallet address input field */
+        .fadeai-image {
+            object-position: center 50%;
+            object-fit: cover;
+            transform: scale(1.0);
+        }
+        
+        /* Double specific - focus on the hearts logo and app name */
+        .double-image {
+            object-position: center 5%;
+            object-fit: cover;
+            transform: scale(1.1);
+        }
+        
+        /* Physiq specific - focus on the main onboarding content */
+        .physiq-image {
+            object-position: center 25%;
+            object-fit: cover;
+            transform: scale(1.1);
+        }
+        
+        /* Breva specific - focus on the main content, crop tighter */
+        .breva-image {
+            object-position: center 20%;
+            object-fit: cover;
+            transform: scale(1.15);
+        }
+        
+        /* Skills slider animation */
+        .skills-slider {
+            display: flex;
+            animation: slideSkills 20s linear infinite;
+            white-space: nowrap;
+        }
+        
+        .skills-slider:hover {
+            animation-play-state: paused;
+        }
+        
+        @keyframes slideSkills {
+            0% { transform: translateX(100%); }
+            100% { transform: translateX(-100%); }
+        }
+        
+        .skill-item {
+            display: inline-block;
+            margin: 0 1rem;
+            padding: 0.5rem 1rem;
+            background: linear-gradient(135deg, #3b82f6, #8b5cf6);
+            border-radius: 2rem;
+            color: white;
+            font-weight: 600;
+            font-size: 0.9rem;
+            box-shadow: 0 4px 15px rgba(59, 130, 246, 0.3);
+            transition: all 0.3s ease;
+        }
+        
+        .skill-item:hover {
+            transform: scale(1.1);
+            box-shadow: 0 6px 20px rgba(59, 130, 246, 0.5);
+        }
+        
+        .skills-container {
+            overflow: hidden;
+            position: relative;
+            background: transparent;
+        }
+        
+        .skills-container::before,
+        .skills-container::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            width: 60px;
+            height: 100%;
+            z-index: 2;
+            pointer-events: none;
+        }
+        
+        .skills-container::before {
+            left: 0;
+            background: linear-gradient(90deg, rgba(17, 24, 39, 0.9) 0%, transparent 100%);
+        }
+        
+        .skills-container::after {
+            right: 0;
+            background: linear-gradient(-90deg, rgba(17, 24, 39, 0.9) 0%, transparent 100%);
+        }
+        
+        /* Enhanced skill cards */
+        .skill-card {
+            background: linear-gradient(135deg, rgba(59, 130, 246, 0.1), rgba(139, 92, 246, 0.1));
+            border: 1px solid rgba(59, 130, 246, 0.2);
+            border-radius: 1rem;
+            padding: 1.5rem 1rem;
+            text-align: center;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .skill-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.1), transparent);
+            transition: left 0.5s ease;
+        }
+        
+        .skill-card:hover::before {
+            left: 100%;
+        }
+        
+        .skill-card:hover {
+            transform: translateY(-5px) scale(1.05);
+            border-color: rgba(59, 130, 246, 0.5);
+            box-shadow: 0 10px 25px rgba(59, 130, 246, 0.2);
+        }
+        
+        .skill-icon {
+            font-size: 2rem;
+            margin-bottom: 0.5rem;
+            display: block;
+        }
+        
+        .skill-name {
+            font-weight: 600;
+            color: #e5e7eb;
+            font-size: 0.9rem;
+        }
+        
+        /* Fix text overflow in project cards */
+        .project-description {
+            display: -webkit-box;
+            -webkit-line-clamp: 3;
+            -webkit-box-orient: vertical;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            line-height: 1.5;
+        }
+    </style>
+</head>
+<body class="bg-gray-900 text-white min-h-screen">
+    <!-- Header -->
+    <nav class="fixed top-0 left-0 right-0 z-50 bg-gray-900/95 backdrop-blur-md shadow-lg">
+        <div class="container mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-16">
+                <div class="text-2xl font-bold text-white">Joseph Hudak</div>
+                <div class="hidden md:flex space-x-8">
+                    <a href="#projects" class="text-gray-300 hover:text-white transition-colors">Projects</a>
+                    <a href="#skills" class="text-gray-300 hover:text-white transition-colors">Skills</a>
+                    <a href="#experience" class="text-gray-300 hover:text-white transition-colors">Experience</a>
+                    <a href="#contact" class="text-gray-300 hover:text-white transition-colors">Contact</a>
+                    <a href="#contact" class="bg-blue-600 hover:bg-blue-700 text-white px-4 py-2 rounded-md transition-colors flex items-center gap-2">
+                        <i data-lucide="mail" class="w-4 h-4"></i>
+                        Contact
+                    </a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="hero" class="min-h-screen flex items-center justify-center relative overflow-hidden">
+        <div class="absolute inset-0 bg-gradient-to-br from-gray-900 via-blue-900/20 to-purple-900/20"></div>
+        <div class="container mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+            <div class="text-center max-w-4xl mx-auto">
+                <div class="w-32 h-32 mx-auto rounded-full bg-gradient-to-br from-blue-500 to-purple-600 p-1 mb-8">
+                    <img src="screenshots/joeyhudak.jpg" alt="Joseph Hudak" class="w-full h-full rounded-full object-cover" style="border: 2px solid #1f2937;">
+                </div>
+                <h1 class="text-5xl md:text-7xl font-bold mb-6 gradient-text">Joseph Hudak</h1>
+                <p class="text-xl md:text-2xl text-gray-300 mb-8">CSE @ Ohio State • Mobile/Web Developer • Clean UI/UX</p>
+                <p class="text-lg text-gray-400 mb-8 max-w-3xl mx-auto">
+                    Currently studying Computer Science and Engineering at The Ohio State University, 
+                    I specialize in full-stack development, clean UI/UX design, and building from the ground up. 
+                    I move fast, learn faster, and bring high energy to every project I touch—from prototypes to production-ready apps.
+                </p>
+                
+                <!-- Rotating Skills Slider -->
+                <div class="skills-container mb-8">
+                    <div class="skills-slider">
+                        <span class="skill-item">Java</span>
+                        <span class="skill-item">C</span>
+                        <span class="skill-item">JavaScript</span>
+                        <span class="skill-item">TypeScript</span>
+                        <span class="skill-item">HTML/CSS</span>
+                        <span class="skill-item">MATLAB</span>
+                        <span class="skill-item">React Native</span>
+                        <span class="skill-item">React</span>
+                        <span class="skill-item">Next.js</span>
+                        <span class="skill-item">Expo</span>
+                        <span class="skill-item">Firebase</span>
+                        <span class="skill-item">Tailwind CSS</span>
+                        <span class="skill-item">Git/GitHub</span>
+                        <span class="skill-item">VS Code</span>
+                        <span class="skill-item">Eclipse</span>
+                        <span class="skill-item">Arduino</span>
+                        <span class="skill-item">AI</span>
+                    </div>
+                </div>
+                <div class="flex flex-col sm:flex-row gap-4 justify-center items-center">
+                    <a href="#projects" class="px-8 py-4 bg-blue-600 hover:bg-blue-700 text-white rounded-lg font-semibold transition-colors">View Projects</a>
+                    <a href="#skills" class="px-8 py-4 bg-gray-800 hover:bg-gray-700 text-white rounded-lg font-semibold transition-colors flex items-center gap-2 border border-gray-600">
+                        <i data-lucide="code" class="w-5 h-5"></i>
+                        View Skills
+                    </a>
+                    <a href="#contact" class="px-8 py-4 bg-transparent hover:bg-white/10 text-white rounded-lg font-semibold transition-colors border border-white/20">Contact Me</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Skills Section -->
+    <section id="skills" class="py-20 bg-gray-800/30">
+        <div class="container mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16">
+                <h2 class="text-4xl md:text-5xl font-bold text-white mb-4">Skills & Technologies</h2>
+                <p class="text-xl text-gray-400 max-w-3xl mx-auto">Technologies I work with and continue to learn</p>
+            </div>
+            
+            <!-- Enhanced Skills Grid -->
+            <div class="max-w-6xl mx-auto">
+                <!-- Languages Section -->
+                <div class="mb-12">
+                    <h3 class="text-2xl font-bold text-white mb-8 text-center flex items-center justify-center">
+                        <i data-lucide="code" class="w-6 h-6 mr-3 text-blue-400"></i>
+                        Programming Languages
+                    </h3>
+                    <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-4">
+                        <div class="skill-card">
+                            <div class="skill-icon">☕</div>
+                            <span class="skill-name">Java</span>
+                        </div>
+                        <div class="skill-card">
+                            <div class="skill-icon">⚡</div>
+                            <span class="skill-name">C</span>
+                        </div>
+                        <div class="skill-card">
+                            <div class="skill-icon">🟨</div>
+                            <span class="skill-name">JavaScript</span>
+                        </div>
+                        <div class="skill-card">
+                            <div class="skill-icon">🔷</div>
+                            <span class="skill-name">TypeScript</span>
+                        </div>
+                        <div class="skill-card">
+                            <div class="skill-icon">🌐</div>
+                            <span class="skill-name">HTML/CSS</span>
+                        </div>
+                        <div class="skill-card">
+                            <div class="skill-icon">📊</div>
+                            <span class="skill-name">MATLAB</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Frameworks Section -->
+                <div class="mb-12">
+                    <h3 class="text-2xl font-bold text-white mb-8 text-center flex items-center justify-center">
+                        <i data-lucide="layers" class="w-6 h-6 mr-3 text-purple-400"></i>
+                        Frameworks & Libraries
+                    </h3>
+                    <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-4">
+                        <div class="skill-card">
+                            <div class="skill-icon">📱</div>
+                            <span class="skill-name">React Native</span>
+                        </div>
+                        <div class="skill-card">
+                            <div class="skill-icon">⚛️</div>
+                            <span class="skill-name">React</span>
+                        </div>
+                        <div class="skill-card">
+                            <div class="skill-icon">▲</div>
+                            <span class="skill-name">Next.js</span>
+                        </div>
+                        <div class="skill-card">
+                            <div class="skill-icon">🎨</div>
+                            <span class="skill-name">Tailwind</span>
+                        </div>
+                        <div class="skill-card">
+                            <div class="skill-icon">🔥</div>
+                            <span class="skill-name">Firebase</span>
+                        </div>
+                        <div class="skill-card">
+                            <div class="skill-icon">📦</div>
+                            <span class="skill-name">Expo</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Tools Section -->
+                <div class="mb-8">
+                    <h3 class="text-2xl font-bold text-white mb-8 text-center flex items-center justify-center">
+                        <i data-lucide="wrench" class="w-6 h-6 mr-3 text-green-400"></i>
+                        Development Tools
+                    </h3>
+                    <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-4">
+                        <div class="skill-card">
+                            <div class="skill-icon">🐙</div>
+                            <span class="skill-name">Git/GitHub</span>
+                        </div>
+                        <div class="skill-card">
+                            <div class="skill-icon">💻</div>
+                            <span class="skill-name">VS Code</span>
+                        </div>
+                        <div class="skill-card">
+                            <div class="skill-icon">🌙</div>
+                            <span class="skill-name">Eclipse</span>
+                        </div>
+                        <div class="skill-card">
+                            <div class="skill-icon">🤖</div>
+                            <span class="skill-name">AI</span>
+                        </div>
+                        <div class="skill-card">
+                            <div class="skill-icon">🔧</div>
+                            <span class="skill-name">Arduino</span>
+                        </div>
+                        <div class="skill-card">
+                            <div class="skill-icon">🧪</div>
+                            <span class="skill-name">Jest</span>
+                        </div>
+                        <div class="skill-card">
+                            <div class="skill-icon">📈</div>
+                            <span class="skill-name">Analytics</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Projects Section -->
+    <section id="projects" class="py-20">
+        <div class="container mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16">
+                <h2 class="text-4xl md:text-5xl font-bold text-white mb-4">Featured Projects</h2>
+                <p class="text-xl text-gray-400 max-w-3xl mx-auto">A showcase of my recent work and side projects</p>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                <!-- Project 1 -->
+                <div class="glass-effect rounded-2xl p-6 hover-lift">
+                    <div class="w-full rounded-xl mb-4 overflow-hidden">
+                        <img src="screenshots/double2.png" alt="Double - Group Dating Mobile App" class="project-image double-image">
+                    </div>
+                    <h3 class="text-xl font-bold text-white mb-2">Double – Group Dating Mobile App</h3>
+                    <p class="text-gray-300 mb-4 project-description">Mobile app with custom tab navigation, animated UI, and streamlined onboarding.</p>
+                    <div class="flex flex-wrap gap-2 mb-4">
+                        <span class="px-3 py-1 bg-blue-600/20 text-blue-300 text-xs rounded-full border border-blue-500/30">React Native</span>
+                        <span class="px-3 py-1 bg-blue-600/20 text-blue-300 text-xs rounded-full border border-blue-500/30">Expo</span>
+                        <span class="px-3 py-1 bg-blue-600/20 text-blue-300 text-xs rounded-full border border-blue-500/30">Firebase</span>
+                        <span class="px-3 py-1 bg-blue-600/20 text-blue-300 text-xs rounded-full border border-blue-500/30">Firestore</span>
+                    </div>
+                    <a href="https://github.com/hudakjoseph28/Double" target="_blank" rel="noopener noreferrer" class="flex items-center gap-2 px-4 py-2 bg-gray-700 hover:bg-gray-600 text-white rounded-lg transition-colors text-sm font-medium">
+                        <i data-lucide="github" class="w-4 h-4"></i>
+                        GitHub
+                    </a>
+                </div>
+
+                <!-- Project 2 -->
+                <div class="glass-effect rounded-2xl p-6 hover-lift">
+                    <div class="w-full rounded-xl mb-4 overflow-hidden">
+                        <img src="screenshots/fadeai2.png" alt="FadeAI - Crypto Wallet Analyzer" class="project-image fadeai-image">
+                    </div>
+                    <h3 class="text-xl font-bold text-white mb-2">FadeAI – Crypto Wallet Analyzer</h3>
+                    <p class="text-gray-300 mb-4 project-description">Analyzes Solana wallets and estimates missed profits; modern responsive UI.</p>
+                    <div class="flex flex-wrap gap-2 mb-4">
+                        <span class="px-3 py-1 bg-blue-600/20 text-blue-300 text-xs rounded-full border border-blue-500/30">TypeScript</span>
+                        <span class="px-3 py-1 bg-blue-600/20 text-blue-300 text-xs rounded-full border border-blue-500/30">Next.js</span>
+                        <span class="px-3 py-1 bg-blue-600/20 text-blue-300 text-xs rounded-full border border-blue-500/30">React</span>
+                        <span class="px-3 py-1 bg-blue-600/20 text-blue-300 text-xs rounded-full border border-blue-500/30">Tailwind</span>
+                    </div>
+                    <a href="https://github.com/hudakjoseph28/fadeAi" target="_blank" rel="noopener noreferrer" class="flex items-center gap-2 px-4 py-2 bg-gray-700 hover:bg-gray-600 text-white rounded-lg transition-colors text-sm font-medium">
+                        <i data-lucide="github" class="w-4 h-4"></i>
+                        GitHub
+                    </a>
+                </div>
+
+                <!-- Project 3 -->
+                <div class="glass-effect rounded-2xl p-6 hover-lift">
+                    <div class="w-full rounded-xl mb-4 overflow-hidden">
+                        <img src="screenshots/physiq2.png" alt="Physiq - AI Fitness Companion" class="project-image physiq-image">
+                    </div>
+                    <h3 class="text-xl font-bold text-white mb-2">Physiq – AI Fitness Companion</h3>
+                    <p class="text-gray-300 mb-4 project-description">Work-in-progress fitness app with working AI integration and Firebase database. Features onboarding questionnaire and personalized fitness recommendations.</p>
+                    <div class="flex flex-wrap gap-2 mb-4">
+                        <span class="px-3 py-1 bg-blue-600/20 text-blue-300 text-xs rounded-full border border-blue-500/30">React Native</span>
+                        <span class="px-3 py-1 bg-blue-600/20 text-blue-300 text-xs rounded-full border border-blue-500/30">Expo</span>
+                        <span class="px-3 py-1 bg-blue-600/20 text-blue-300 text-xs rounded-full border border-blue-500/30">Firebase</span>
+                        <span class="px-3 py-1 bg-blue-600/20 text-blue-300 text-xs rounded-full border border-blue-500/30">OpenAI API</span>
+                    </div>
+                    <a href="https://github.com/hudakjoseph28/Physiq" target="_blank" rel="noopener noreferrer" class="flex items-center gap-2 px-4 py-2 bg-gray-700 hover:bg-gray-600 text-white rounded-lg transition-colors text-sm font-medium">
+                        <i data-lucide="github" class="w-4 h-4"></i>
+                        GitHub
+                    </a>
+                </div>
+
+                <!-- Project 4 -->
+                <div class="glass-effect rounded-2xl p-6 hover-lift">
+                    <div class="w-full rounded-xl mb-4 overflow-hidden">
+                        <img src="screenshots/breva2.png" alt="Breva - Health Startup Landing Page" class="project-image breva-image">
+                    </div>
+                    <h3 class="text-xl font-bold text-white mb-2">Breva – Health Startup Landing Page</h3>
+                    <p class="text-gray-300 mb-4 project-description">Modern, responsive, and animated landing page for Breva Health startup.</p>
+                    <div class="flex flex-wrap gap-2 mb-4">
+                        <span class="px-3 py-1 bg-blue-600/20 text-blue-300 text-xs rounded-full border border-blue-500/30">CSS</span>
+                        <span class="px-3 py-1 bg-blue-600/20 text-blue-300 text-xs rounded-full border border-blue-500/30">HTML</span>
+                        <span class="px-3 py-1 bg-blue-600/20 text-blue-300 text-xs rounded-full border border-blue-500/30">JavaScript</span>
+                        <span class="px-3 py-1 bg-blue-600/20 text-blue-300 text-xs rounded-full border border-blue-500/30">Responsive</span>
+                    </div>
+                    <a href="https://github.com/hudakjoseph28/Breva" target="_blank" rel="noopener noreferrer" class="flex items-center gap-2 px-4 py-2 bg-gray-700 hover:bg-gray-600 text-white rounded-lg transition-colors text-sm font-medium">
+                        <i data-lucide="github" class="w-4 h-4"></i>
+                        GitHub
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+
+    <!-- Experience & Education Section -->
+    <section id="experience" class="py-20">
+        <div class="container mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16">
+                <h2 class="text-4xl md:text-5xl font-bold text-white mb-4">Experience & Education</h2>
+                <p class="text-xl text-gray-400 max-w-3xl mx-auto">My professional journey, coursework, and certifications</p>
+            </div>
+            
+            <div class="grid grid-cols-1 lg:grid-cols-3 gap-8 max-w-7xl mx-auto">
+                <!-- Work Experience -->
+                <div class="lg:col-span-1">
+                    <h3 class="text-2xl font-bold text-white mb-8 flex items-center">
+                        <i data-lucide="briefcase" class="w-6 h-6 mr-3 text-blue-400"></i>
+                        Work Experience
+                    </h3>
+                    <div class="space-y-6">
+                        <div class="glass-effect rounded-2xl p-6 hover-lift">
+                            <div class="flex flex-col md:flex-row md:items-center md:justify-between mb-4">
+                                <div>
+                                    <h4 class="text-lg font-bold text-white">Front Desk Associate</h4>
+                                    <p class="text-blue-400 font-semibold">Old School Iron Gym</p>
+                                </div>
+                                <span class="text-gray-400 font-medium mt-2 md:mt-0">Summer 2025</span>
+                            </div>
+                            <ul class="space-y-2">
+                                <li class="text-gray-300 flex items-start text-sm">
+                                    <span class="text-blue-400 mr-2 mt-1">•</span>
+                                    Drove gym revenue by actively promoting and selling membership packages
+                                </li>
+                                <li class="text-gray-300 flex items-start text-sm">
+                                    <span class="text-blue-400 mr-2 mt-1">•</span>
+                                    Managed member accounts and billing status for seamless customer experience
+                                </li>
+                            </ul>
+                        </div>
+
+                        <div class="glass-effect rounded-2xl p-6 hover-lift">
+                            <div class="flex flex-col md:flex-row md:items-center md:justify-between mb-4">
+                                <div>
+                                    <h4 class="text-lg font-bold text-white">Assembler</h4>
+                                    <p class="text-blue-400 font-semibold">Caster & Conveyor</p>
+                                </div>
+                                <span class="text-gray-400 font-medium mt-2 md:mt-0">2023-2024</span>
+                            </div>
+                            <ul class="space-y-2">
+                                <li class="text-gray-300 flex items-start text-sm">
+                                    <span class="text-blue-400 mr-2 mt-1">•</span>
+                                    Maintained meticulous records of all products produced and dispatched
+                                </li>
+                                <li class="text-gray-300 flex items-start text-sm">
+                                    <span class="text-blue-400 mr-2 mt-1">•</span>
+                                    Fostered team synergy through clear and effective communication
+                                </li>
+                            </ul>
+                        </div>
+
+                        <div class="glass-effect rounded-2xl p-6 hover-lift">
+                            <div class="flex flex-col md:flex-row md:items-center md:justify-between mb-4">
+                                <div>
+                                    <h4 class="text-lg font-bold text-white">Baker</h4>
+                                    <p class="text-blue-400 font-semibold">Dunkin' Donuts</p>
+                                </div>
+                                <span class="text-gray-400 font-medium mt-2 md:mt-0">2021-2022</span>
+                            </div>
+                            <ul class="space-y-2">
+                                <li class="text-gray-300 flex items-start text-sm">
+                                    <span class="text-blue-400 mr-2 mt-1">•</span>
+                                    Adapted to seasonal variations and integrated new products seamlessly
+                                </li>
+                                <li class="text-gray-300 flex items-start text-sm">
+                                    <span class="text-blue-400 mr-2 mt-1">•</span>
+                                    Conducted rigorous quality assessments as final checkpoint before sale
+                                </li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Notable Coursework -->
+                <div class="lg:col-span-1">
+                    <h3 class="text-2xl font-bold text-white mb-8 flex items-center">
+                        <i data-lucide="book-open" class="w-6 h-6 mr-3 text-purple-400"></i>
+                        Notable Coursework
+                    </h3>
+                    <div class="space-y-6">
+                        <div class="glass-effect rounded-2xl p-6 hover-lift">
+                            <h4 class="text-lg font-bold text-white mb-2">CSE 2221 - Software I</h4>
+                            <p class="text-gray-300 text-sm mb-3">Object-oriented programming with emphasis on recursion, data structures, and software design-by-contract</p>
+                            <div class="flex flex-wrap gap-2">
+                                <span class="px-2 py-1 bg-purple-600/20 text-purple-300 text-xs rounded-full">Java</span>
+                                <span class="px-2 py-1 bg-purple-600/20 text-purple-300 text-xs rounded-full">OOP</span>
+                                <span class="px-2 py-1 bg-purple-600/20 text-purple-300 text-xs rounded-full">Data Structures</span>
+                            </div>
+                        </div>
+
+                        <div class="glass-effect rounded-2xl p-6 hover-lift">
+                            <h4 class="text-lg font-bold text-white mb-2">CSE 2231 - Software II</h4>
+                            <p class="text-gray-300 text-sm mb-3">Building layered software systems with modularity, contracts, and design patterns</p>
+                            <div class="flex flex-wrap gap-2">
+                                <span class="px-2 py-1 bg-purple-600/20 text-purple-300 text-xs rounded-full">Design Patterns</span>
+                                <span class="px-2 py-1 bg-purple-600/20 text-purple-300 text-xs rounded-full">Modularity</span>
+                                <span class="px-2 py-1 bg-purple-600/20 text-purple-300 text-xs rounded-full">Reusability</span>
+                            </div>
+                        </div>
+
+                        <div class="glass-effect rounded-2xl p-6 hover-lift">
+                            <h4 class="text-lg font-bold text-white mb-2">CSE 2321 - Foundations I</h4>
+                            <p class="text-gray-300 text-sm mb-3">Formal reasoning with discrete structures like logic, sets, functions, graphs, and proofs</p>
+                            <div class="flex flex-wrap gap-2">
+                                <span class="px-2 py-1 bg-purple-600/20 text-purple-300 text-xs rounded-full">Discrete Math</span>
+                                <span class="px-2 py-1 bg-purple-600/20 text-purple-300 text-xs rounded-full">Logic</span>
+                                <span class="px-2 py-1 bg-purple-600/20 text-purple-300 text-xs rounded-full">Algorithms</span>
+                            </div>
+                        </div>
+
+                        <div class="glass-effect rounded-2xl p-6 hover-lift">
+                            <h4 class="text-lg font-bold text-white mb-2">ENGR 1182 - Fundamentals II</h4>
+                            <p class="text-gray-300 text-sm mb-3">Led SmartPot prototype development using MATLAB, Arduino, and custom hardware integration</p>
+                            <div class="flex flex-wrap gap-2">
+                                <span class="px-2 py-1 bg-purple-600/20 text-purple-300 text-xs rounded-full">MATLAB</span>
+                                <span class="px-2 py-1 bg-purple-600/20 text-purple-300 text-xs rounded-full">Arduino</span>
+                                <span class="px-2 py-1 bg-purple-600/20 text-purple-300 text-xs rounded-full">Hardware</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Certifications -->
+                <div class="lg:col-span-1">
+                    <h3 class="text-2xl font-bold text-white mb-8 flex items-center">
+                        <i data-lucide="award" class="w-6 h-6 mr-3 text-green-400"></i>
+                        Certifications
+                    </h3>
+                    <div class="space-y-6">
+                        <div class="glass-effect rounded-2xl p-6 hover-lift">
+                            <div class="flex items-center mb-4">
+                                <img src="screenshots/ProgrammingC.png" alt="Programming in C Certificate" class="w-16 h-16 rounded-lg mr-4 object-cover">
+                                <div>
+                                    <h4 class="text-lg font-bold text-white">Programming in C</h4>
+                                    <p class="text-green-400 font-semibold text-sm">University of Michigan</p>
+                                    <p class="text-gray-400 text-xs">March 2025</p>
+                                </div>
+                            </div>
+                            <p class="text-gray-300 text-sm">Comprehensive course covering C programming fundamentals, data structures, and system programming concepts.</p>
+                        </div>
+
+                        <div class="glass-effect rounded-2xl p-6 hover-lift">
+                            <div class="flex items-center mb-4">
+                                <img src="screenshots/exploringC.png" alt="Exploring C Certificate" class="w-16 h-16 rounded-lg mr-4 object-cover">
+                                <div>
+                                    <h4 class="text-lg font-bold text-white">Exploring C</h4>
+                                    <p class="text-green-400 font-semibold text-sm">University of Michigan</p>
+                                    <p class="text-gray-400 text-xs">February 2025</p>
+                                </div>
+                            </div>
+                            <p class="text-gray-300 text-sm">Advanced C programming concepts including memory management, pointers, and low-level programming techniques.</p>
+                        </div>
+
+                        <div class="glass-effect rounded-2xl p-6 hover-lift">
+                            <div class="flex items-center mb-4">
+                                <div class="w-16 h-16 bg-gradient-to-br from-blue-600 to-purple-600 rounded-lg mr-4 flex items-center justify-center">
+                                    <i data-lucide="graduation-cap" class="w-8 h-8 text-white"></i>
+                                </div>
+                                <div>
+                                    <h4 class="text-lg font-bold text-white">CSE @ Ohio State</h4>
+                                    <p class="text-green-400 font-semibold text-sm">Expected May 2028</p>
+                                    <p class="text-gray-400 text-xs">Computer Science & Engineering</p>
+                                </div>
+                            </div>
+                            <p class="text-gray-300 text-sm">Bachelor's degree in Computer Science and Engineering with focus on software development and systems programming.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="py-20 bg-gray-800/30">
+        <div class="container mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16">
+                <h2 class="text-4xl md:text-5xl font-bold text-white mb-4">Get In Touch</h2>
+                <p class="text-xl text-gray-400 max-w-3xl mx-auto">Let's connect and build something amazing together</p>
+            </div>
+            <div class="max-w-2xl mx-auto text-center">
+                <div class="glass-effect rounded-2xl p-8">
+                    <p class="text-lg text-gray-300 mb-8">
+                        I'm always interested in new opportunities and exciting projects. 
+                        Whether you have a question or just want to say hi, I'll try my best to get back to you!
+                    </p>
+                    <div class="flex flex-col sm:flex-row gap-4 justify-center">
+                        <a href="mailto:hudakajoseph@gmail.com" class="flex items-center justify-center gap-2 px-6 py-3 bg-blue-600 hover:bg-blue-700 text-white rounded-lg font-semibold transition-colors">
+                            <i data-lucide="mail" class="w-5 h-5"></i>
+                            Email Me
+                        </a>
+                        <a href="https://www.linkedin.com/in/joeyhudak2028" target="_blank" class="flex items-center justify-center gap-2 px-6 py-3 bg-gray-700 hover:bg-gray-600 text-white rounded-lg font-semibold transition-colors">
+                            <i data-lucide="linkedin" class="w-5 h-5"></i>
+                            LinkedIn
+                        </a>
+                        <a href="https://github.com/hudakjoseph28" target="_blank" class="flex items-center justify-center gap-2 px-6 py-3 bg-gray-700 hover:bg-gray-600 text-white rounded-lg font-semibold transition-colors">
+                            <i data-lucide="github" class="w-5 h-5"></i>
+                            GitHub
+                        </a>
+                    </div>
+                    <div class="mt-8 pt-8 border-t border-gray-700/50">
+                        <div class="flex flex-col sm:flex-row items-center justify-center gap-6 text-gray-400">
+                            <div class="flex items-center gap-2">
+                                <i data-lucide="map-pin" class="w-4 h-4"></i>
+                                <span>Avon, OH</span>
+                            </div>
+                            <div class="flex items-center gap-2">
+                                <i data-lucide="phone" class="w-4 h-4"></i>
+                                <span>(440) 213-7114</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-gray-900/50 backdrop-blur-sm border-t border-gray-800">
+        <div class="container mx-auto px-4 sm:px-6 lg:px-8 py-12">
+            <div class="flex flex-col md:flex-row items-center justify-between">
+                <div class="mb-8 md:mb-0">
+                    <h3 class="text-2xl font-bold text-white mb-2">Joseph Hudak</h3>
+                    <p class="text-gray-400">CSE @ Ohio State • Mobile/Web Developer</p>
+                </div>
+                <div class="flex space-x-6">
+                    <a href="mailto:hudakajoseph@gmail.com" class="text-gray-400 hover:text-white transition-colors">
+                        <i data-lucide="mail" class="w-6 h-6"></i>
+                    </a>
+                    <a href="https://www.linkedin.com/in/joeyhudak2028" target="_blank" class="text-gray-400 hover:text-white transition-colors">
+                        <i data-lucide="linkedin" class="w-6 h-6"></i>
+                    </a>
+                    <a href="https://github.com/hudakjoseph28" target="_blank" class="text-gray-400 hover:text-white transition-colors">
+                        <i data-lucide="github" class="w-6 h-6"></i>
+                    </a>
+                </div>
+            </div>
+            <div class="mt-8 pt-8 border-t border-gray-800 text-center">
+                <p class="text-gray-500 text-sm">© 2024 Joseph Hudak. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Initialize Lucide icons
+        lucide.createIcons();
+        
+        // Smooth scrolling for navigation links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+        
+        // Resume download function (disabled for now - will be enabled after deployment)
+        function downloadResume() {
+            // TODO: Enable this after deployment when resume PDF is available
+            alert('Resume download will be available after deployment!');
+        }
+        
+        // Add scroll effect to header
+        window.addEventListener('scroll', function() {
+            const header = document.querySelector('nav');
+            if (window.scrollY > 50) {
+                header.classList.add('bg-gray-900/95', 'backdrop-blur-md', 'shadow-lg');
+            } else {
+                header.classList.remove('bg-gray-900/95', 'backdrop-blur-md', 'shadow-lg');
+            }
+        });
+    </script>
+</body>
+</html>
